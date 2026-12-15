@@ -1,0 +1,7 @@
+#+title: 玩家接入管理
+
+玩家管理 =user_manager= 通过管理 =UserSession= 完成对玩家的管理.
+
+UserSession 是玩家在GateService 中的数据抽象, 主要用来:
+
+1. 维护用户与各 Service 之间的关联关系

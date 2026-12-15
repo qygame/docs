@@ -1,0 +1,27 @@
+#+title: 内部实现流程
+
+* 对外接口
+游戏记录模块 =SubRecord= 对外提供的接口有:
+
+1. XjRecord(), 小局游戏记录
+2. DjRecord(), 大局游戏记录
+
+-----
+
+* 小局游戏记录
+  #+begin_src mermaid :file result.png
+    flowchart TD
+        if1{第一局游戏}
+        if1 -->|yes| TableDjRecord --> PlayerGameRecord --> TableXjRecord
+        if1 -->|no| TableXjRecord
+
+        TableXjRecord --> TableXjRecord.players
+  #+end_src
+
+  #+attr_shortcode: info
+  #+begin_hint
+  这里的 TableDjRecord 只是记录了桌子数据, 没有记录 TableDjRecord.players
+  #+end_hint
+
+* 大局游戏记录
+  1. 写入TableDjRecord.players

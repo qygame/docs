@@ -1,0 +1,43 @@
+#+title: 日志规范
+
+* 操作日志
+  事件描述 + [具体错误信息] + 上下文字段
+
+  1. =:= 用于分隔事件描述和具体错误信息
+  2. =,= 用于分隔事件描述和字段
+  3. 事件描述格式: 操作 + failed
+  4. 上下文字段格式: key=value
+  5. 具体错误信息可以没有
+
+  例子:
+  #+begin_src C++
+    WARN("Create room failed: user not found, uid={}", uid);
+  #+end_src
+
+* 判断日志
+  事件描述 + 预期错误信息 + 上下文字段
+  预期错误信息 + 上下文字段
+
+  1. 事件描述格式: 操作 + failed
+  2. 预期错误信息格式, 只允许下面两种:
+     1) 如果不存在事件描述: Something mismatch
+     2) 如果存在事件描述: 事件描述 + unexpected Something
+  3. 上下文字段格式: "expected={}, actual={}"
+     如果expected 中是集合, 则使用 =[]= 包裹
+
+  例子:
+  #+begin_src C++
+    ERROR("PlayerStatus mismatch, expected=[kFree, kSit], actual={}", user_status);
+    ERROR("PlayerSit failed: unexpected player status, expected=kFree, actual={}", user_status);
+  #+end_src
+
+-----
+* 日志原则
+  1. 日志包含完整的上下文信息(字段)
+  2. 相关信息, 一条日志, 不要拆分.
+     比如初始化阶段收集日志, 初始化完成后统一输出.
+     #+begin_example
+     模块名 initialized successfully:
+       资源创建事件
+       资源创建事件
+     #+end_example
