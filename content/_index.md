@@ -3,7 +3,6 @@ title = "QYGame"
 draft = false
 weight = 1
 bookCollapseSection = false
-layout = "landing"
 +++
 
 QYGame 工程主要由以下几个项目组成: <br/>
@@ -16,10 +15,4 @@ QYGame 工程主要由以下几个项目组成: <br/>
 
 3.  可观测性 <br/>
     负责整个工程的运行状态监控与问题诊断 <br/>
-
-<div class="hint">
-
-虽然这些项目共同组成 QYGame 工程, 但在实际开发与部署中, 它们是相互独立的项目, 拥有各自的代码结构、技术选型、开发节奏与演进方向. <br/>
-
-</div>
 
