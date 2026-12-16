@@ -3,9 +3,10 @@ title = "QYGame"
 draft = false
 weight = 1
 bookCollapseSection = false
+layout = "landing"
 +++
 
-QYGame 工程主要由以下几个项目组成, 各项目围绕不同的职责构建, 共同支撑整个工程的运行. <br/>
+QYGame 工程主要由以下几个项目组成: <br/>
 
 1.  对战平台 <br/>
     负责玩家管理、对战服务的管理 <br/>
